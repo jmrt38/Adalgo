@@ -9,7 +9,7 @@
  * @example inverserChaine("bonjour") → "ruojnob"
  */
 export const inverserChaine = (chaine) => {
-  // à compléter
+  return chaine.split("").reverse().join("");
 }
 
 /**
@@ -19,8 +19,14 @@ export const inverserChaine = (chaine) => {
  * @example estPalindrome("kayak") → true / estPalindrome("bonjour") → false
  */
 export const estPalindrome = (chaine) => {
-  // à compléter
+  if (chaine === chaine.split("").reverse().join("")) {
+    return true;
+  } else {
+    return false;
+  }
 }
+
+
 
 /**
  * Retourne le nombre de voyelles dans la chaîne (a, e, i, o, u, y).
@@ -29,8 +35,18 @@ export const estPalindrome = (chaine) => {
  * @example compterVoyelles("bonjour") → 3
  */
 export const compterVoyelles = (chaine) => {
-  // à compléter
-}
+  let compteur = 0;
+  const voyelles = "aeiouy";
+  const tab = chaine.toLowerCase().split("");
+
+  tab.forEach((lettre) => {
+    if (voyelles.includes(lettre)) {
+      compteur++;
+    }
+  });
+
+  return compteur;
+};
 
 /**
  * [FACULTATIF]
