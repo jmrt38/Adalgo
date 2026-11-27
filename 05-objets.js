@@ -9,8 +9,13 @@
  * @example fullName({ prenom: "Ada", nom: "Lovelace" }) → "Ada Lovelace"
  */
 export const fullName = (personne) => {
-  // à compléter
+  if (Object.keys(personne).length === 0) {
+    return "l'objet est vide"
+  } else {
+    return `${personne.prenom} ${personne.nom}`;
+  }
 }
+
 
 /**
  * Reçoit un tableau de { nom, age } et retourne ceux dont l'âge est >= ageMin.
@@ -20,9 +25,9 @@ export const fullName = (personne) => {
  * @example filtrerParAge([{ nom: "Ada", age: 28 }, { nom: "Alan", age: 17 }], 18)
  *          → [{ nom: "Ada", age: 28 }]
  */
-export const filtrerParAge = (personnes, ageMin) => {
-  // à compléter
-}
+export const filtrerParAge = (personnes, ageMin) =>
+  personnes.filter(personne => personne.age >= ageMin);
+
 
 /**
  * Reçoit un tableau de { nom, ... } et retourne le tableau trié par ordre alphabétique du nom.
@@ -31,9 +36,10 @@ export const filtrerParAge = (personnes, ageMin) => {
  * @example trierParNom([{ nom: "Turing" }, { nom: "Lovelace" }, { nom: "Hopper" }])
  *          → [{ nom: "Hopper" }, { nom: "Lovelace" }, { nom: "Turing" }]
  */
-export const trierParNom = (personnes) => {
-  // à compléter
-}
+export const trierParNom = (personnes) =>
+  personnes.sort((a, b) => a.nom.localeCompare(b.nom))
+
+
 
 /**
  * [FACULTATIF]
