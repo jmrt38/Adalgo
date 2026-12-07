@@ -13,7 +13,13 @@
  * ]) → ["Ada", "Augusta", "Grace"]
  */
 export const tousLesPrenoms = (personnes) => {
-  // à compléter
+  const tabPrenoms = [];
+  for (const personne of personnes) {
+    for (const prenom of personne.prenoms ?? []) {
+      tabPrenoms.push(prenom);
+    }
+  }
+  return tabPrenoms;
 }
 
 /**
@@ -27,7 +33,16 @@ export const tousLesPrenoms = (personnes) => {
  * ]) → [{ nom: "Ada", total: 45 }, { nom: "Grace", total: 24 }]
  */
 export const totalPoints = (etudiantes) => {
-  // à compléter
+  return etudiantes.map(etudiante => {
+    let total = 0
+    for (const note of etudiante.notes) {
+      total += note
+    }
+    return {
+      nom: etudiante.nom,
+      total: total
+    }
+  })
 }
 
 /**
@@ -42,8 +57,21 @@ export const totalPoints = (etudiantes) => {
  * ], "JS") → ["Ada"]
  */
 export const aMaitriseCompetence = (etudiantes, competence) => {
-  // à compléter
+  const etudianteQuiMaitrise = []
+  etudiantes.forEach(etudiante => {
+    etudiante.competences.forEach(competenceEtudiante => {
+      if (competenceEtudiante === competence) {
+        etudianteQuiMaitrise.push(etudiante.nom)
+      }
+    })
+  })
+  return etudianteQuiMaitrise
 }
+
+console.log(aMaitriseCompetence([
+{ nom: "Ada", competences: ["HTML", "CSS", "JS"] },
+{ nom: "Grace", competences: ["HTML", "Python"] }
+], "JS"))
 
 /**
  * [FACULTATIF]
