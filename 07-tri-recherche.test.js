@@ -7,15 +7,34 @@ import { rechercheLineaire, rechercheDict, triBulles, rechercheNative, triNatif,
 // - les cas limites (premier élément, dernier élément, un seul élément)
 
 describe("rechercheLineaire", () => {
-  it.todo("à compléter")
+  it("recherche la valeur presente dans un tableau", () => {
+    const tableau = [5, 3, 8, 4, 2];
+    expect(rechercheLineaire(tableau, 2)).toBe(4)
+  });
+
+  it("recherche la valeur absente du tableau", () => {
+    const tableau = [5, 3, 8, 4, 2];
+    expect(rechercheLineaire(tableau, 7)).toBe(-1)
+  });
 })
 
 describe("rechercheDict", () => {
-  it.todo("à compléter")
+  it("recherche la valeur presente dans un tableau", () => {
+    const tableau = [1, 2, 3, 4, 5];
+    expect(rechercheDict(tableau, 2)).toBe(1)
+  });
+
+  it("recherche la valeur presente dans un tableau", () => {
+    const tableau = [1, 2, 3, 4, 5];
+    expect(rechercheDict(tableau, 7)).toBe(-1)
+  });
 })
 
 describe("triBulles", () => {
-  it.todo("à compléter")
+  it("Retourne un nouveau tableau trié", () => {
+    const tableau = [5, 3, 8, 4, 2];
+    expect(triBulles(tableau)).toEqual([2, 3, 4, 5, 8])
+  });
 })
 
 describe("rechercheNative", () => {
